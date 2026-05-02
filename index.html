@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מרחב השראה וקידוד | בינת הלב</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Varela+Round&family=Heebo:wght@400;600;700&family=Assistant:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: radial-gradient(ellipse at top center, #ffffff 0%, #f8f1e7 70%);
+      min-height: 100vh;
+      color: #2d2d2d;
+    }
+    #root { min-height: 100vh; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    /* ── icons (inline SVG) ── */
+    const IconHome = () => (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+    );
+    const IconSun = ({ color = 'currentColor', size = 20 }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    );
+    const IconSparkles = ({ color = 'currentColor', size = 20 }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z"/><path d="M5 3l.75 2.25L8 6l-2.25.75L5 9l-.75-2.25L2 6l2.25-.75z"/>
+        <path d="M19 15l.75 2.25L22 18l-2.25.75L19 21l-.75-2.25L16 18l2.25-.75z"/>
+      </svg>
+    );
+    const IconWind = ({ color = 'currentColor', size = 20 }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
+      </svg>
+    );
+    const IconBell = ({ size = 24, color = 'currentColor' }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+    );
+    const IconHeart = ({ size = 24, color = 'currentColor', fill = 'none', strokeWidth = 1.5 }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+      </svg>
+    );
+    const IconChevronRight = ({ size = 24 }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+    );
+    const IconChevronLeft = ({ size = 24 }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    );
+    const IconRefreshCw = ({ size = 18 }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+      </svg>
+    );
+    const IconPlayCircle = ({ size = 20 }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>
+      </svg>
+    );
+    const IconArrowRight = ({ size = 20 }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+      </svg>
+    );
+
+    /* ── data ── */
+    const inspirationCards = [
+      { id: 1, teacher: "אקהרט טולה", quote: "החיים הם עכשיו. לעולם אין זמן שבו החיים אינם עכשיו.", theme: "נוכחות" },
+      { id: 2, teacher: "ביירון קייטי", quote: "אני אוהבת את מה שיש, לא מפני שאני רוחנית, אלא מפני שכואב לי כשאני מתווכחת עם המציאות.", theme: "קבלה" },
+      { id: 3, teacher: "ניסים אמון", quote: "השקט הפנימי הוא לא היעדר מחשבות, אלא היכולת לנוח במרווח שביניהן.", theme: "שלווה" },
+      { id: 4, teacher: "רומי", quote: "הפצע הוא המקום שבו האור נכנס אליך.", theme: "צמיחה" },
+      { id: 5, teacher: "טיק נהאט האן", quote: "אין דרך אל האושר - האושר הוא הדרך עצמה.", theme: "שמחה" },
+      { id: 6, teacher: "לאו דזה", quote: "כאשר אני משחרר את מה שאני, אני הופך למה שאני יכול להיות.", theme: "שחרור" },
+      { id: 7, teacher: "בודהיזם", quote: "השלום בא מבפנים. אל תחפשו אותו בחוץ.", theme: "שלמות" },
+      { id: 8, teacher: "בינת הלב", quote: "הלב זוכר את מה שהשכל שכח. נשמו אל התדר שלכם ואפשרו לגוף לרפא את עצמו.", theme: "ריפוי" },
+    ];
+    const affirmationCards = [
+      { id: 101, teacher: "אהבה וערך עצמי", quote: "אני היוצרת של המציאות שלי.", theme: "בריאה" },
+      { id: 102, teacher: "אהבה וערך עצמי", quote: "אני מקבלת ואוהבת את עצמי בדיוק כפי שאני.", theme: "קבלה עצמית" },
+      { id: 103, teacher: "שפע והצלחה", quote: "הפוטנציאל שלי להצליח הוא אינסופי.", theme: "אינסוף" },
+      { id: 104, teacher: "שפע והצלחה", quote: "השפע זורם דרכי בחופשיות.", theme: "זרימה" },
+      { id: 105, teacher: "שקט פנימי", quote: "הכל בסדר והכל מסתדר לטובתי הגבוהה ביותר.", theme: "אמונה" },
+      { id: 106, teacher: "שקט פנימי", quote: "אני נוכחת ברגע הזה, בכאן ובעכשיו.", theme: "נוכחות" },
+      { id: 107, teacher: "בריאות וגוף", quote: "הגוף שלי בריא, חזק ובכושר מצוין.", theme: "בריאות" },
+      { id: 108, teacher: "בריאות וגוף", quote: "אני מלאה בחיוניות, באנרגיה ובאופטימיות.", theme: "חיוניות" },
+    ];
+    const negativeSuggestions = ["חרדה", "פחד", "עומס", "כעס", "בדידות", "תסכול", "אשמה", "כאב"];
+    const positiveSuggestions = ["שלווה", "אהבה", "ביטחון", "רוגע", "חמלה", "שקט", "שמחה", "קבלה"];
+    const scriptEndings = [
+      "הלב שלך מחזיק בקוד הריפוי העמוק ביותר, וביכולת להתמיר קושי לאור.",
+      "הלב שלך הוא מרחב אינסופי של אהבה, שיודע להתמיר כל כאב לרפואה.",
+      "התדר של הלב שלך חזק מכל פחד. הרשי לעצמך לנוח בתוכו."
+    ];
+
+    /* ── singing bowl ── */
+    function playSingingBowl() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [261.6, 523.2, 392.0, 329.6].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          gain.gain.setValueAtTime(0, ctx.currentTime);
+          gain.gain.linearRampToValueAtTime(0.08 / (i + 1), ctx.currentTime + 0.3);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 4 + i * 0.5);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.15);
+          osc.stop(ctx.currentTime + 5 + i * 0.5);
+        });
+      } catch { console.log('Audio not supported'); }
+    }
+
+    /* ── flip card ── */
+    function Card({ data, isFlipped, onFlip, backText }) {
+      return (
+        <div style={{ width: '100%', maxWidth: 320, height: 420, perspective: 1000, cursor: 'pointer', margin: '0 auto' }} onClick={onFlip}>
+          <div style={{ position: 'relative', width: '100%', height: '100%', transition: 'transform 0.8s', transformStyle: 'preserve-3d', transform: isFlipped ? 'rotateY(180deg)' : 'none' }}>
+            {/* Back */}
+            <div style={{ position: 'absolute', width: '100%', height: '100%', backfaceVisibility: 'hidden', background: '#ede0ce', borderRadius: '1.25rem', border: '1.5px solid rgba(45,122,110,0.25)', borderTop: '3px solid #2d7a6e', boxShadow: '0 6px 28px rgba(100,65,30,0.10)', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', padding: '2rem' }}>
+              <IconHeart size={54} color="#4a9e90" fill="rgba(74,158,144,0.15)" strokeWidth={1} />
+              <h3 style={{ fontFamily: "'Suez One', serif", color: '#2d7a6e', textAlign: 'center', marginTop: '1rem', fontSize: '1.6rem' }} dangerouslySetInnerHTML={{ __html: backText }} />
+              <p style={{ color: '#9a8574', marginTop: '1rem', fontFamily: "'Varela Round', sans-serif" }}>לחצי כדי לגלות</p>
+            </div>
+            {/* Front */}
+            <div style={{ position: 'absolute', width: '100%', height: '100%', backfaceVisibility: 'hidden', transform: 'rotateY(180deg)', background: '#fffdf9', borderRadius: '1.25rem', border: '1.5px solid rgba(45,122,110,0.25)', borderTop: '3px solid #2d7a6e', boxShadow: '0 6px 28px rgba(100,65,30,0.10)', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', padding: '2rem', textAlign: 'center' }}>
+              <IconHeart size={34} color="#2d7a6e" fill="#dcc8a0" strokeWidth={1.5} />
+              <span style={{ fontFamily: "'Heebo', sans-serif", fontWeight: 700, color: '#5c3a1e', fontSize: 'clamp(1rem, 2.5vw, 1.15rem)', margin: '0.5rem 0' }}>{data.theme}</span>
+              <p style={{ fontFamily: "'Varela Round', sans-serif", fontWeight: 600, fontSize: 'clamp(1.1rem, 2.8vw, 1.3rem)', color: '#2d2d2d' }}>"{data.quote}"</p>
+              <div style={{ width: 60, height: 1, background: '#c4a573', margin: '0.8rem 0' }} />
+              <p style={{ color: '#1f5f55', fontWeight: 700, fontSize: 'clamp(1rem, 2.5vw, 1.15rem)', fontFamily: "'Varela Round', sans-serif" }}>{data.teacher}</p>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    /* ── main app ── */
+    function App() {
+      const [view, setView] = useState('home');
+      const [activeDeck, setActiveDeck] = useState('inspiration');
+      const [currentCardIndex, setCurrentCardIndex] = useState(0);
+      const [isFlipped, setIsFlipped] = useState(false);
+      const [negEmotion, setNegEmotion] = useState('');
+      const [posEmotion, setPosEmotion] = useState('');
+      const [isMeditationPlaying, setIsMeditationPlaying] = useState(false);
+      const [selectedEnding, setSelectedEnding] = useState(scriptEndings[0]);
+
+      const currentData = activeDeck === 'inspiration' ? inspirationCards : affirmationCards;
+      const backText = activeDeck === 'inspiration' ? "מסר<br/>של השראה" : "מנטרה<br/>לקידוד מחדש";
+
+      const drawDailyCard = (deck = activeDeck) => {
+        const data = deck === 'inspiration' ? inspirationCards : affirmationCards;
+        setActiveDeck(deck);
+        setCurrentCardIndex(Math.floor(Math.random() * data.length));
+        setIsFlipped(false);
+        setView('daily');
+        setTimeout(() => setIsFlipped(true), 600);
+      };
+      const startBrowsing = (deck = activeDeck) => {
+        setActiveDeck(deck);
+        setCurrentCardIndex(0);
+        setIsFlipped(false);
+        setView('browse');
+      };
+
+      const s = {
+        app: { fontFamily: "'Varela Round', sans-serif", color: '#2d2d2d', display: 'flex', flexDirection: 'column', minHeight: '100vh', lineHeight: 1.85, fontSize: 'clamp(1.1rem, 2.8vw, 1.3rem)', direction: 'rtl' },
+        banner: { width: '100%', maxWidth: 900, margin: '0 auto', display: 'block' },
+        nav: { background: '#fffdf9', borderBottom: '2px solid #dcc8a0', padding: '0.5rem 1rem', display: 'flex', justifyContent: 'center', gap: '1.5rem', position: 'sticky', top: 0, zIndex: 50, boxShadow: '0 4px 10px rgba(0,0,0,0.05)' },
+        navItem: { background: 'none', border: 'none', fontFamily: "'Varela Round', sans-serif", fontSize: 'clamp(0.95rem, 2.5vw, 1.15rem)', fontWeight: 600, cursor: 'pointer', padding: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.4rem', borderBottom: '2px solid transparent', transition: 'all 0.3s' },
+        content: { flex: 1, maxWidth: 900, margin: '0 auto', padding: '0 1.5rem 3rem', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' },
+        title: { fontFamily: "'Suez One', serif", fontSize: 'clamp(2rem, 5vw, 3.2rem)', color: '#2d7a6e', fontWeight: 'normal', textAlign: 'center', padding: '1.5rem 1.5rem 0.3rem' },
+        subtitle: { fontFamily: "'Suez One', serif", fontSize: 'clamp(1.5rem, 3.5vw, 2.2rem)', color: '#2d7a6e', fontWeight: 'normal', textAlign: 'center', marginBottom: '0.3rem' },
+        authorLine: { fontFamily: "'Heebo', sans-serif", fontWeight: 600, fontSize: 'clamp(1.1rem, 3vw, 1.4rem)', color: '#2d7a6e', textAlign: 'center' },
+        divider: { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem', padding: '0.5rem 2rem 2rem', color: '#c4a573' },
+        dividerLine: { height: 1, width: 80, background: 'linear-gradient(90deg, transparent, #c4a573, transparent)' },
+        btn: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', padding: '0.9rem 2rem', background: 'linear-gradient(135deg, #2d7a6e, #1f5f55)', color: '#fff', fontFamily: "'Varela Round', sans-serif", fontSize: 'clamp(1.05rem, 2.5vw, 1.2rem)', fontWeight: 700, border: 'none', borderRadius: 999, cursor: 'pointer', minHeight: 48, width: '100%', boxShadow: '0 4px 16px rgba(45,122,110,0.25)', transition: 'transform 0.2s' },
+        btnSec: { background: 'transparent', color: '#1f5f55', border: '2px solid #4a9e90', boxShadow: 'none' },
+        section: { background: '#fffdf9', borderRadius: '1.25rem', padding: '2rem 1.5rem', marginBottom: '2rem', width: '100%', boxShadow: '0 6px 28px rgba(100,65,30,0.10)', border: '1.5px solid rgba(45,122,110,0.25)', borderTop: '3px solid #2d7a6e' },
+        sectionTitle: { fontFamily: "'Suez One', serif", color: '#2d7a6e', fontSize: 'clamp(1.4rem, 3.5vw, 2rem)', marginBottom: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', fontWeight: 'normal' },
+        input: { padding: '1rem', border: '2px solid #ede0ce', borderRadius: 12, fontFamily: "'Varela Round', sans-serif", fontSize: 'clamp(1rem, 2.5vw, 1.15rem)', background: '#fffdf9', color: '#2d2d2d', marginBottom: '0.8rem', width: '100%', direction: 'rtl' },
+        chip: { background: '#ede0ce', color: '#2d2d2d', borderRadius: 20, padding: '6px 14px', fontSize: 'clamp(0.95rem, 2vw, 1rem)', cursor: 'pointer', border: '1px solid transparent', fontFamily: "'Varela Round', sans-serif" },
+        chipActive: { background: '#fffdf9', border: '1px solid #2d7a6e', color: '#2d7a6e', fontWeight: 'bold' },
+        footer: { textAlign: 'center', padding: '1.5rem 1rem', borderTop: '2px solid #c4a573', background: '#ede0ce', marginTop: 'auto' },
+        stanza: { background: '#fffdf9', borderRadius: 12, border: '1.5px solid rgba(45,122,110,0.15)', padding: '1.5rem', marginBottom: '1.5rem', fontSize: 'clamp(1.1rem, 2.8vw, 1.25rem)', lineHeight: 1.85 },
+      };
+
+      return (
+        <div style={s.app}>
+          {/* Brand banner */}
+          <div style={{ width: '100%', background: '#f8f1e7' }}>
+            <img src="https://binat-halev-course.vercel.app/brand-banner.png" alt="בינת הלב | Life Coding" style={s.banner} />
+          </div>
+
+          {/* App nav */}
+          <nav style={s.nav}>
+            {[
+              { icon: <IconHome />, label: 'ראשי', v: 'home' },
+              { icon: <IconSun color="#c4a573" />, label: 'השראה', v: 'insp' },
+              { icon: <IconSparkles color="#5c3a1e" />, label: 'מנטרות', v: 'aff' },
+              { icon: <IconWind color="#2d7a6e" />, label: 'טונגלן', v: 'med' },
+            ].map(item => {
+              const isActive = item.v === 'home' ? view === 'home'
+                : item.v === 'insp' ? (activeDeck === 'inspiration' && (view === 'browse' || view === 'daily'))
+                : item.v === 'aff' ? (activeDeck === 'affirmation' && (view === 'browse' || view === 'daily'))
+                : (view === 'meditationSetup' || view === 'meditationActive');
+              return (
+                <button key={item.v} onClick={() => {
+                  if (item.v === 'home') setView('home');
+                  else if (item.v === 'insp') startBrowsing('inspiration');
+                  else if (item.v === 'aff') startBrowsing('affirmation');
+                  else { setView('meditationSetup'); setIsMeditationPlaying(false); }
+                }} style={{ ...s.navItem, color: isActive ? '#2d7a6e' : '#2d2d2d', borderBottomColor: isActive ? '#2d7a6e' : 'transparent' }}>
+                  {item.icon} {item.label}
+                </button>
+              );
+            })}
+          </nav>
+
+          <h1 style={s.title}>בינת הלב — Life Coding</h1>
+          <h2 style={s.subtitle}>מרחב חקירה, גילוי וקידוד</h2>
+          <div style={s.authorLine}>יעל נזר ✦ מפתחת השיטה</div>
+          <div style={s.divider}>
+            <div style={s.dividerLine} />
+            <span style={{ letterSpacing: '0.5em', fontSize: '1rem' }}>✦ ✦ ✦</span>
+            <div style={s.dividerLine} />
+          </div>
+
+          <main style={s.content}>
+            {view === 'home' && (
+              <div style={{ textAlign: 'center', width: '100%', maxWidth: 700 }}>
+                <p style={{ fontSize: 'clamp(1.1rem, 3vw, 1.4rem)', fontWeight: 'bold', marginBottom: '1rem' }}>ברוכים הבאים למרחב הקידוד של בינת הלב.</p>
+                <p style={{ fontSize: 'clamp(1rem, 2.8vw, 1.3rem)', marginBottom: '2.5rem' }}>קחי נשימה עמוקה, הניחי יד על הלב, ואפשרי לתדר הפנימי להתאזן.</p>
+                <div style={s.section}>
+                  <h3 style={s.sectionTitle}><IconWind color="#2d7a6e" size={24} /> מרחב התמרה — טונגלן</h3>
+                  <p style={{ marginBottom: '1.5rem' }}>מדיטציה אקטיבית להתמרת רגש, המותאמת אישית אליך.</p>
+                  <button onClick={() => { setView('meditationSetup'); setIsMeditationPlaying(false); }} style={{ ...s.btn, maxWidth: 300, margin: '0 auto' }}>
+                    <IconPlayCircle size={20} /> צרי מדיטציה אישית
+                  </button>
+                </div>
+                <div style={s.section}>
+                  <h3 style={s.sectionTitle}><IconSparkles color="#5c3a1e" size={24} /> מנטרות לקידוד מחדש</h3>
+                  <p style={{ color: '#9a8574', marginBottom: '1.5rem' }}>משפטי העצמה ותדר ליצירת קוד חדש</p>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                    <button onClick={() => drawDailyCard('affirmation')} style={s.btn}>שלפי מנטרה יומית</button>
+                    <button onClick={() => startBrowsing('affirmation')} style={{ ...s.btn, ...s.btnSec }}>עייני בכל המנטרות</button>
+                  </div>
+                </div>
+                <div style={s.section}>
+                  <h3 style={s.sectionTitle}><IconSun color="#c4a573" size={24} /> השראה רוחנית</h3>
+                  <p style={{ color: '#9a8574', marginBottom: '1.5rem' }}>מסרים וחכמה ממורים רוחניים</p>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                    <button onClick={() => drawDailyCard('inspiration')} style={s.btn}>שלפי מסר יומי</button>
+                    <button onClick={() => startBrowsing('inspiration')} style={{ ...s.btn, ...s.btnSec }}>עייני בכל המסרים</button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {view === 'meditationSetup' && (
+              <div style={{ ...s.section, maxWidth: 600 }}>
+                <h3 style={s.sectionTitle}>הכנה לקידוד</h3>
+                <p style={{ textAlign: 'center', marginBottom: '2rem' }}>מלאי את שני השדות, כדי שהאפליקציה תייצר עבורך את המדיטציה המדויקת.</p>
+                <div style={{ marginBottom: '1.5rem', textAlign: 'right' }}>
+                  <label style={{ fontFamily: "'Heebo', sans-serif", fontWeight: 700, color: '#2d7a6e', marginBottom: '0.5rem', display: 'block' }}>מה קשה לך עכשיו?</label>
+                  <input type="text" style={s.input} placeholder="לדוגמה: חרדה, פחד, עומס..." value={negEmotion} onChange={e => setNegEmotion(e.target.value)} />
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    {negativeSuggestions.map(w => <span key={w} onClick={() => setNegEmotion(w)} style={{ ...s.chip, ...(negEmotion === w ? s.chipActive : {}) }}>{w}</span>)}
+                  </div>
+                </div>
+                <div style={{ marginBottom: '1.5rem', textAlign: 'right' }}>
+                  <label style={{ fontFamily: "'Heebo', sans-serif", fontWeight: 700, color: '#2d7a6e', marginBottom: '0.5rem', display: 'block' }}>למה את זקוקה עכשיו?</label>
+                  <input type="text" style={s.input} placeholder="לדוגמה: שלווה, אהבה, ביטחון..." value={posEmotion} onChange={e => setPosEmotion(e.target.value)} />
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    {positiveSuggestions.map(w => <span key={w} onClick={() => setPosEmotion(w)} style={{ ...s.chip, ...(posEmotion === w ? s.chipActive : {}) }}>{w}</span>)}
+                  </div>
+                </div>
+                <button onClick={() => { if (negEmotion && posEmotion) { setSelectedEnding(scriptEndings[Math.floor(Math.random() * scriptEndings.length)]); setIsMeditationPlaying(false); setView('meditationActive'); }}}
+                  style={{ ...s.btn, opacity: (!negEmotion || !posEmotion) ? 0.5 : 1, marginTop: '2rem' }} disabled={!negEmotion || !posEmotion}>
+                  התחילי בקידוד <IconArrowRight size={20} />
+                </button>
+              </div>
+            )}
+
+            {view === 'meditationActive' && (
+              <div style={{ width: '100%', maxWidth: 700 }}>
+                <h3 style={{ fontFamily: "'Suez One', serif", fontSize: 'clamp(1.5rem, 4vw, 2.2rem)', textAlign: 'center', color: '#2d7a6e', marginBottom: '1rem' }}>נשימת התמרה</h3>
+                {!isMeditationPlaying ? (
+                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', margin: '3rem 0' }}>
+                    <button onClick={() => { playSingingBowl(); setIsMeditationPlaying(true); }} style={{ background: 'radial-gradient(circle, #dcc8a0, #c4a573)', border: 'none', borderRadius: '50%', width: 100, height: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', boxShadow: '0 10px 25px rgba(196,165,115,0.4)', marginBottom: '1.5rem', color: '#fff' }}>
+                      <IconBell size={40} color="#fff" />
+                    </button>
+                    <p style={{ textAlign: 'center', fontSize: 'clamp(1.1rem, 3vw, 1.3rem)', fontWeight: 'bold' }}>קחי נשימה עמוקה.<br/>לחצי על הקערה הטיבטית כדי להתחיל.</p>
+                  </div>
+                ) : (
+                  <div style={{ textAlign: 'center', marginTop: '1rem' }}>
+                    <div style={s.stanza}><p>הסכימי להיות רגע עם מה שיש. תני לכל מה שנוכח בתוכך פשוט להיות.</p></div>
+                    <div style={s.stanza}><p>הלב שלך רחב ועמוק מספיק כדי להכיל גם את ה<span style={{ color: '#5c3a1e', fontFamily: "'Heebo', sans-serif", fontWeight: 700 }}>{negEmotion}</span> הזה. את בטוחה עכשיו.</p></div>
+                    <div style={s.stanza}>
+                      <p style={{ color: '#5c3a1e', fontFamily: "'Heebo', sans-serif", fontWeight: 600 }}>שאיפה: אני נושמת פנימה את ה{negEmotion} שלי...</p>
+                      <p style={{ color: '#1f5f55', fontWeight: 700, marginTop: '0.5rem' }}>נשיפה: ואני נושפת החוצה {posEmotion} אל כל התאים בגופי...</p>
+                    </div>
+                    <div style={s.stanza}>
+                      <p style={{ color: '#5c3a1e', fontFamily: "'Heebo', sans-serif", fontWeight: 600 }}>שאיפה: אני מכניסה את ה{negEmotion} לתוך מרחב הלב...</p>
+                      <p style={{ color: '#1f5f55', fontWeight: 700, marginTop: '0.5rem' }}>נשיפה: ואני משחררת החוצה תדר של {posEmotion} אל העולם...</p>
+                    </div>
+                    <div style={s.stanza}>
+                      <p style={{ color: '#5c3a1e', fontFamily: "'Heebo', sans-serif", fontWeight: 600 }}>שאיפה: אני נותנת מקום מלא ל{negEmotion}...</p>
+                      <p style={{ color: '#1f5f55', fontWeight: 700, marginTop: '0.5rem' }}>נשיפה: ואני נושפת החוצה {posEmotion} ורכות אל תוך המערכת שלי...</p>
+                    </div>
+                    <div style={{ ...s.stanza, background: '#f8f1e7', borderColor: '#dcc8a0' }}>
+                      <p>עכשיו, קחי שאיפה עמוקה של {negEmotion} עבור <strong>כל</strong> הנשים בעולם שמרגישות כמוך ברגע זה. את לא לבד. ובנשיפה, שלחי אליהן שפע של {posEmotion}, הקלה וריפוי.</p>
+                    </div>
+                    <div style={{ ...s.stanza, fontWeight: 'bold', color: '#5c3a1e' }}>
+                      <p>{selectedEnding}</p>
+                      <p style={{ marginTop: '1rem' }}>קחי נשימה עמוקה אחרונה, ופקחי עיניים בעדינות.</p>
+                    </div>
+                    <button onClick={() => setView('home')} style={{ ...s.btn, marginTop: '2rem' }}>סיום וחזרה למסך הראשי</button>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {view === 'daily' && (
+              <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                <h3 style={{ fontFamily: "'Suez One', serif", fontSize: 'clamp(1.4rem, 3.5vw, 2rem)', color: '#2d7a6e', marginBottom: '1.5rem' }}>
+                  {activeDeck === 'inspiration' ? 'מסר של השראה' : 'מנטרה לקידוד מחדש'} שלך להיום
+                </h3>
+                <Card data={currentData[currentCardIndex]} isFlipped={isFlipped} onFlip={() => setIsFlipped(!isFlipped)} backText={backText} />
+                <button onClick={() => drawDailyCard()} style={{ ...s.btn, ...s.btnSec, width: 'auto', marginTop: '2rem', padding: '0.6rem 1.5rem', minHeight: 'auto' }}>
+                  <IconRefreshCw size={18} /> קלף אחר
+                </button>
+              </div>
+            )}
+
+            {view === 'browse' && (
+              <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', maxWidth: 600 }}>
+                <h3 style={{ fontFamily: "'Suez One', serif", fontSize: 'clamp(1.4rem, 3.5vw, 2rem)', color: '#2d7a6e', marginBottom: '0.5rem' }}>
+                  אוסף {activeDeck === 'inspiration' ? 'השראה' : 'מנטרות'}
+                </h3>
+                <span style={{ fontFamily: "'Heebo', sans-serif", fontWeight: 700, color: '#5c3a1e', marginBottom: '1rem' }}>
+                  קלף {currentCardIndex + 1} מתוך {currentData.length}
+                </span>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem', width: '100%' }}>
+                  <button onClick={() => { setIsFlipped(false); setTimeout(() => setCurrentCardIndex((currentCardIndex - 1 + currentData.length) % currentData.length), 300); }} style={{ background: '#fffdf9', border: '1px solid #dcc8a0', borderRadius: '50%', width: 50, height: 50, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#2d7a6e' }}>
+                    <IconChevronRight size={24} />
+                  </button>
+                  <Card data={currentData[currentCardIndex]} isFlipped={isFlipped} onFlip={() => setIsFlipped(!isFlipped)} backText={backText} />
+                  <button onClick={() => { setIsFlipped(false); setTimeout(() => setCurrentCardIndex((currentCardIndex + 1) % currentData.length), 300); }} style={{ background: '#fffdf9', border: '1px solid #dcc8a0', borderRadius: '50%', width: 50, height: 50, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#2d7a6e' }}>
+                    <IconChevronLeft size={24} />
+                  </button>
+                </div>
+              </div>
+            )}
+          </main>
+
+          <footer style={s.footer}>
+            <p style={{ fontFamily: "'Assistant', sans-serif", fontSize: '0.95rem', color: '#9a8574' }}>© יעל נזר 2026 | Life Coding: בינת הלב</p>
+          </footer>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
